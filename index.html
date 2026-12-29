@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Petualangan Pasar Nusantara — Bahasa Indonesia &amp; Matematika Kelas 4</title>
+  <meta name="description" content="Game edukasi interaktif bertema Pasar Tradisional Indonesia untuk mata pelajaran Bahasa Indonesia dan Matematika Kelas 4 SD." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Decorative top market bunting / canopy -->
+  <div class="bunting-bar" aria-hidden="true">
+    <div class="awning-stripes"></div>
+  </div>
+
+  <!-- Floating confetti container -->
+  <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+
+  <!-- Top Utility Header -->
+  <header class="app-header">
+    <div class="header-left">
+      <button id="btn-home" class="brand-btn" title="Kembali ke Beranda">
+        <span class="brand-icon" aria-hidden="true">🏪</span>
+        <span class="brand-text">
+          <strong>Pasar Nusantara</strong>
+          <small>Kelas 4 SD</small>
+        </span>
+      </button>
+    </div>
+
+    <div id="hud-bar" class="hud-bar hidden" aria-live="polite">
+      <div class="hud-pill hud-hearts" title="Nyawa">
+        <span id="hud-hearts-icons">❤️❤️❤️</span>
+      </div>
+      <div class="hud-pill hud-score" title="Poin">
+        <span>⭐</span>
+        <strong id="hud-score-val">0</strong>
+      </div>
+      <div class="hud-pill hud-wallet" title="Uang Belanja">
+        <span>💰</span>
+        <strong id="hud-wallet-val">Rp100.000</strong>
+      </div>
+      <div id="hud-streak-pill" class="hud-pill hud-streak hidden" title="Combo Beruntun">
+        <span>🔥</span>
+        <strong id="hud-streak-val">x2</strong>
+      </div>
+      <button id="btn-basket" class="hud-pill hud-basket-btn" title="Lihat Keranjang Belanja">
+        <span>🧺</span>
+        <strong id="hud-basket-count">0</strong>
+      </button>
+    </div>
+
+    <div class="header-right">
+      <button id="btn-guide" class="icon-btn" title="Panduan Materi Kelas 4" aria-label="Panduan Materi">📘</button>
+      <button id="btn-sound" class="icon-btn" title="Suara Aktif/Mati" aria-label="Toggle Suara">🔊</button>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- ==================== SCREEN 1: HOME ==================== -->
+    <section id="screen-home" class="screen active">
+      <div class="hero-card">
+        <div class="hero-badge">🇮🇩 Kurikulum Merdeka • Kelas 4 SD</div>
+        <h1 class="hero-title">Petualangan Pasar Nusantara</h1>
+        <p class="hero-subtitle">
+          Belajar <strong>Bahasa Indonesia</strong> dan <strong>Matematika</strong> sambil menjelajahi 4 kios pasar tradisional, berhitung uang Rupiah, menyusun kalimat, dan mengumpulkan bintang!
+        </p>
+
+        <!-- Decorative SVG market stall banner -->
+        <div class="hero-illustration" id="hero-svg-slot" aria-hidden="true"></div>
+
+        <!-- Player Setup -->
+        <div class="setup-grid">
+          <div class="setup-box">
+            <label for="player-name" class="setup-label">Nama Petualang</label>
+            <input id="player-name" type="text" maxlength="20" placeholder="Contoh: Ayla / Bima" autocomplete="off" />
+          </div>
+
+          <div class="setup-box">
+            <span class="setup-label">Pilih Karakter</span>
+            <div id="avatar-picker" class="avatar-picker" role="radiogroup" aria-label="Pilih Karakter"></div>
+          </div>
+        </div>
+
+        <!-- Game Modes -->
+        <div class="modes-section">
+          <h2 class="section-heading">Pilih Mode Bermain</h2>
+          <div class="mode-cards">
+            <button class="mode-card mode-mixed" data-mode="mixed">
+              <span class="mode-emoji">🛒</span>
+              <span class="mode-title">Petualangan Pasar</span>
+              <span class="mode-desc">Campuran Bahasa Indonesia &amp; Matematika (12 Misi)</span>
+              <span class="mode-tag">Direkomendasikan</span>
+            </button>
+
+            <button class="mode-card mode-bi" data-mode="bi">
+              <span class="mode-emoji">📖</span>
+              <span class="mode-title">Bahasa Indonesia</span>
+              <span class="mode-desc">Tanda baca, ide pokok, kata baku, konjungsi, &amp; majas (12 Misi)</span>
+              <span class="mode-tag">Fokus Literasi</span>
+            </button>
+
+            <button class="mode-card mode-mtk" data-mode="mtk">
+              <span class="mode-emoji">🔢</span>
+              <span class="mode-title">Matematika</span>
+              <span class="mode-desc">Belanja &amp; kembalian, pecahan, keliling, pola, &amp; waktu (12 Misi)</span>
+              <span class="mode-tag">Fokus Numerasi</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Leaderboard Preview -->
+        <div class="leaderboard-preview" id="home-leaderboard-wrap">
+          <div class="lb-header">
+            <h3>🏆 Papan Skor Terbaik</h3>
+            <button id="btn-clear-lb" class="text-btn hidden" type="button">Reset</button>
+          </div>
+          <ol id="home-leaderboard" class="lb-list"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 2: MARKET MAP ==================== -->
+    <section id="screen-map" class="screen">
+      <div class="map-header-card">
+        <div class="map-greeting">
+          <div id="map-player-avatar" class="mini-avatar"></div>
+          <div>
+            <h2 id="map-welcome">Halo, Petualang!</h2>
+            <p id="map-subtitle">Pilih kios pasar yang ingin kamu kunjungi untuk memulai misi.</p>
+          </div>
+        </div>
+        <div class="map-progress-wrap">
+          <div class="progress-meta">
+            <span>Progres Pasar</span>
+            <strong id="map-progress-text">0 / 12 Misi</strong>
+          </div>
+          <div class="progress-track">
+            <div id="map-progress-fill" class="progress-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="stall-grid" class="stall-grid"></div>
+
+      <div class="map-actions">
+        <button id="btn-finish-early" class="btn btn-secondary hidden">Lihat Rapor Sekarang</button>
+        <button id="btn-back-home" class="btn btn-ghost">← Ganti Mode</button>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 3: MISSION PLAY ==================== -->
+    <section id="screen-play" class="screen">
+      <div class="play-topbar">
+        <button id="btn-back-map" class="btn btn-ghost btn-sm">← Peta Pasar</button>
+        <div class="play-stall-info">
+          <span id="play-stall-badge" class="badge"></span>
+          <span id="play-subject-badge" class="badge badge-subject"></span>
+          <span id="play-mission-counter" class="mission-counter">Misi 1 / 3</span>
+        </div>
+        <button id="btn-hint" class="btn btn-hint btn-sm" type="button">💡 Petunjuk</button>
+      </div>
+
+      <div class="mission-card" id="mission-card">
+        <!-- Merchant dialogue header -->
+        <div class="merchant-bar">
+          <div id="play-merchant-avatar" class="merchant-avatar"></div>
+          <div class="speech-bubble">
+            <div class="merchant-name-row">
+              <strong id="play-merchant-name">Bu Sari</strong>
+              <span id="play-type-pill" class="type-pill">Kuis</span>
+            </div>
+            <p id="play-dialogue" class="dialogue-text"></p>
+          </div>
+        </div>
+
+        <!-- Hint Box -->
+        <div id="hint-box" class="hint-box hidden" role="note">
+          <strong>💡 Petunjuk:</strong> <span id="hint-text"></span>
+        </div>
+
+        <!-- Mission Prompt / Reading Passage -->
+        <div id="mission-passage" class="mission-passage hidden"></div>
+        <h2 id="mission-question" class="mission-question"></h2>
+
+        <!-- Interactive Arena: changes by mission type (quiz / shopping / arrange) -->
+        <div id="mission-arena" class="mission-arena"></div>
+
+        <!-- Feedback Panel -->
+        <div id="feedback-panel" class="feedback-panel hidden" role="status" aria-live="polite">
+          <div class="feedback-icon" id="feedback-icon">🎉</div>
+          <div class="feedback-body">
+            <h3 id="feedback-title">Benar Sekali!</h3>
+            <p id="feedback-explanation"></p>
+            <div id="feedback-reward" class="feedback-reward"></div>
+          </div>
+          <button id="btn-next-mission" class="btn btn-primary">Lanjut →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 4: RESULT / RAPOR ==================== -->
+    <section id="screen-result" class="screen">
+      <div class="result-card">
+        <div class="result-trophy" id="result-trophy">🏆</div>
+        <h2 class="result-title" id="result-title">Selamat, Jagoan Pasar!</h2>
+        <p class="result-subtitle" id="result-subtitle"></p>
+
+        <div class="result-stats">
+          <div class="stat-tile">
+            <span class="stat-label">Total Skor</span>
+            <strong class="stat-value" id="res-score">0</strong>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label">Bintang</span>
+            <strong class="stat-value" id="res-stars">0 / 12</strong>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label">Ketepatan</span>
+            <strong class="stat-value" id="res-accuracy">0%</strong>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label">Sisa Uang</span>
+            <strong class="stat-value" id="res-wallet">Rp0</strong>
+          </div>
+        </div>
+
+        <div class="subject-breakdown">
+          <h3>📊 Rapor Mata Pelajaran</h3>
+          <div class="breakdown-row" id="res-bi-row">
+            <div class="breakdown-label">
+              <span>📖 Bahasa Indonesia</span>
+              <strong id="res-bi-text">0/0</strong>
+            </div>
+            <div class="progress-track">
+              <div id="res-bi-bar" class="progress-fill fill-bi" style="width: 0%;"></div>
+            </div>
+          </div>
+          <div class="breakdown-row" id="res-mtk-row">
+            <div class="breakdown-label">
+              <span>🔢 Matematika</span>
+              <strong id="res-mtk-text">0/0</strong>
+            </div>
+            <div class="progress-track">
+              <div id="res-mtk-bar" class="progress-fill fill-mtk" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-basket">
+          <h3>🧺 Hasil Belanjaan di Keranjang</h3>
+          <div id="res-basket-items" class="basket-chip-list"></div>
+        </div>
+
+        <div class="result-tip" id="result-tip"></div>
+
+        <div class="result-actions">
+          <button id="btn-play-again" class="btn btn-primary">Main Lagi 🔄</button>
+          <button id="btn-go-home" class="btn btn-secondary">Kembali ke Beranda</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== MODAL: KERANJANG BELANJA ==================== -->
+  <div id="modal-basket" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="basket-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="basket-modal-title">🧺 Keranjang Belanja Kamu</h3>
+        <button class="modal-close" data-close="modal-basket" aria-label="Tutup">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="modal-basket-list" class="basket-modal-list"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" data-close="modal-basket">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: PANDUAN MATERI ==================== -->
+  <div id="modal-guide" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="guide-modal-title">
+    <div class="modal-box modal-lg">
+      <div class="modal-header">
+        <h3 id="guide-modal-title">📘 Ringkasan Materi Kelas 4 SD</h3>
+        <button class="modal-close" data-close="modal-guide" aria-label="Tutup">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="guide-tabs">
+          <button class="guide-tab active" data-guide-tab="bi">📖 Bahasa Indonesia</button>
+          <button class="guide-tab" data-guide-tab="mtk">🔢 Matematika</button>
+        </div>
+        <div id="guide-content" class="guide-content"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" data-close="modal-guide">Mengerti!</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="app-footer">
+    <p>Petualangan Pasar Nusantara • Media Belajar Bahasa Indonesia &amp; Matematika Kelas 4 SD</p>
+  </footer>
+
+  <script src="js/audio.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
